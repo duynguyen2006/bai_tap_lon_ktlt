@@ -1,0 +1,3 @@
+Avengers|Marvel|180
+Batman|DC|150
+SpiderMan|Sony|140
