@@ -4,32 +4,34 @@
 #include <string>
 using namespace std;
 
-// MOVIE (Phim)
-struct Movie {
+// PHIM 
+struct Phim {
     string maPhim;
     string tenPhim;
     string tacGia;
     int thoiLuong;
+    string chuDe;
 };
 
-// ROOM (Phong chieu)
-struct Room {
+// PHÒNG CHIẾU
+struct phongChieu {
     int maPhong;
     int soHang;
     int soCot;
     bool seat[10][20]; // false: trống
 };
 
-// SHOWTIME (Suat chieu)
-struct ShowTime {
+// SUẤT CHIẾU
+struct suatChieu {
     string maSuat;
     string maPhim;
     int maPhong;
     string khungGio;
 };
 
-// TICKET (Ve)
-struct Ticket {
+
+// VÉ
+struct Ve {
     string maVe;
     string maKH;
     string maPhim;
@@ -39,11 +41,38 @@ struct Ticket {
     int soLuongGhe;
 };
 
-// CUSTOMER (Khach hang)
-struct Customer {
+// Node cho danh sách móc nối vé
+struct NodeVe {
+    Ve ve;
+    NodeVe* next;
+};
+
+// Danh sách vé
+struct ListVe {
+    NodeVe* head;
+    ListVe() : head(nullptr) {}
+};
+
+// KHÁCH HÀNG
+struct khachHang {
     string maKH;
-    string hoTen;
-    string soDienThoai;
+    string tenDangNhap;
+    string matKhau;
+};
+
+// QUẢN LÝ
+struct quanLy {
+    string maQL;
+    string tenDangNhap;
+    string matKhau;
+};
+
+// DOANH THU
+struct doanhThu {
+    string tenPhim;
+    string tacGia;
+    int soVeBan;
+    int doanhThu;
 };
 
 #endif

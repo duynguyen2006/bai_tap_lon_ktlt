@@ -1,0 +1,9 @@
+user001|user001@pass
+user002|user002@pass
+cat user.cpp > user
+
+cat user.cpp > user
+
+
+
+user002|user002@pass

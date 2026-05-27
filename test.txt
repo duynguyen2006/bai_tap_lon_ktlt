@@ -1,3 +1,9 @@
-Avengers|Marvel|180
-Batman|DC|150
-SpiderMan|Sony|140
+A001|Avengers Endgame|Anthony Russo|181|Hanh dong
+A002|Inception|Christopher Nolan|148|Khoa hoc vien tuong
+A003|Titanic|James Cameron|195|Tinh cam
+A004|The Dark Knight|Christopher Nolan|152|Hanh dong
+A005|Interstellar|Christopher Nolan|169|Khoa hoc vien tuong
+A006|Parasite|Bong Joon-ho|132|Tam ly
+A007|Joker|Todd Phillips|122|Tam ly
+A008|Frozen|Chris Buck|102|Hoat hinh
+v013|Bo gia|Tran Thanh|123|Hai
