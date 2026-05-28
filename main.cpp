@@ -62,6 +62,7 @@ int main() {
                             cout << "2. Tim kiem phim\n";
                             cout << "3. Dat ve\n";
                             cout << "4. Huy ve\n";
+                            cout << "5. Tra cuu ve\n";
                             cout << "0. Dang xuat\n";
                             cout << "Nhap chuc nang: ";
                             cin >> chucNangKH;
@@ -84,6 +85,9 @@ int main() {
                                     huyVe(dsVe);
                                     // Cập nhật lại file vé sau khi hủy thành công
                                     ghiDanhSachVe(FILE_VE, dsVe);
+                                    break;
+                                case 5:
+                                    traCuuVe(dsVe);
                                     break;
                                 case 0:
                                     cout << "Da dang xuat khoi tai khoan khach hang.\n";

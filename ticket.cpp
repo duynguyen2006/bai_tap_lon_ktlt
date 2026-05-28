@@ -612,7 +612,7 @@ void traCuuVe(ListVe &dsVe) {
     cout << "\n========================\n";
 }
 
-int main() {
+/*int main() {
     ListVe dsVe;
     docDanhSachVe("ticket.txt", dsVe);
     int luaChon;
@@ -639,4 +639,4 @@ int main() {
         }
     } while(luaChon != 0);
     return 0;
-}
+}*/
