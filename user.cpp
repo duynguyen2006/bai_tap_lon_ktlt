@@ -3,7 +3,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
-#include <windows.h>
 #include <algorithm>
 #include "struct.h"
 
@@ -394,9 +393,7 @@ void menuKhachHang(const string& fileKH) {
 //  MAIN
 // ============================================================
 
-int main() {
-    SetConsoleOutputCP(65001);
-    SetConsoleCP(65001); 
+/* int main() {
     // Tên các file dữ liệu
     const string filePhim  = "test.txt";
     const string fileKH    = "user.txt";
@@ -437,4 +434,4 @@ int main() {
     } while (loaiNguoiDung != 0);
 
     return 0;
-}
+} */

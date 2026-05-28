@@ -1,4 +1,3 @@
-
 #include "movie_manager.h"
 #include <fstream>
 #include <sstream>

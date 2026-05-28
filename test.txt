@@ -6,4 +6,3 @@ A005|Interstellar|Christopher Nolan|169|Khoa hoc vien tuong
 A006|Parasite|Bong Joon-ho|132|Tam ly
 A007|Joker|Todd Phillips|122|Tam ly
 A008|Frozen|Chris Buck|102|Hoat hinh
-v013|Bo gia|Tran Thanh|123|Hai

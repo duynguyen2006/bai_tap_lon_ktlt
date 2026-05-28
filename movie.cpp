@@ -65,7 +65,7 @@ void timKiemPhim(const vector<Phim>& ds) {
     }
 }
 
-int main() {
+/* int main() {
     vector<Phim> ds = docDanhSachPhim("C:\\Users\\admin\\Desktop\\bai_tap_lon_ktlt\\test.txt"); // Đã dùng hàm từ movie_manager.h
     int choice;
     do {
@@ -92,4 +92,4 @@ int main() {
         cout << endl;
     } while (choice != 0);
     return 0;
-}
+} */

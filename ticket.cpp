@@ -9,6 +9,7 @@
 #include <ctime>
 #include "struct.h"
 #include "movie_manager.h"
+#include "movie.h"
 using namespace std;
 
 // ==== HÀM QUẢN LÝ DANH SÁCH MÓC NỐI VÉ ====
@@ -88,14 +89,14 @@ void docDanhSachVe(const string& tenFile, ListVe& ds) {
     }
 }
 
-// Hàm chuyển chuỗi về chữ thường
+/* Hàm chuyển chuỗi về chữ thường
 string toLower(const string& s) {
     string res = s;
     transform(res.begin(), res.end(), res.begin(), ::tolower);
     return res;
-}
+} */
 
-// Đọc danh sách phim
+/* Đọc danh sách phim
 vector<Phim> docDanhSachPhim(const string& tenFile) {
     vector<Phim> ds;
     ifstream file(tenFile);
@@ -114,7 +115,7 @@ vector<Phim> docDanhSachPhim(const string& tenFile) {
         ds.push_back(m);
     }
     return ds;
-}
+} */
 
 // Sinh mã khách hàng ngẫu nhiên
 string taoMaKH() {
@@ -214,6 +215,68 @@ void inSoDoGhe(const bool ghe[8][10]) {
             cout << (ghe[i][j] ? "X " : "O ");
         }
         cout << "\n";
+    }
+}
+void capNhatDoanhThuFile(string tenPhim, string tacGia, int soLuongVeMoi) {
+    vector<doanhThu> dsDT;
+    ifstream fileIn("doanhthu.txt");
+    string line;
+
+    // 1. Đọc dữ liệu hiện có từ file doanhthu.txt
+    if (fileIn.is_open()) {
+        while (getline(fileIn, line)) {
+            if (line.empty()) continue;
+            stringstream ss(line);
+            doanhThu dt;
+            string soVeStr, doanhThuStr;
+
+            // Đọc theo định dạng: Tên phim|Tác giả|Số vé|Doanh thu
+            getline(ss, dt.tenPhim, '|');
+            getline(ss, dt.tacGia, '|');
+            getline(ss, soVeStr, '|');
+            getline(ss, doanhThuStr, '|');
+
+            if (!soVeStr.empty()) dt.soVeBan = stoi(soVeStr);
+            if (!doanhThuStr.empty()) dt.doanhThu = stoi(doanhThuStr);
+
+            dsDT.push_back(dt);
+        }
+        fileIn.close();
+    }
+
+    // 2. Tìm kiếm phim xem đã có trong danh sách doanh thu chưa
+    bool timThay = false;
+    for (auto& dt : dsDT) {
+        if (dt.tenPhim == tenPhim) {
+            dt.soVeBan += soLuongVeMoi;
+            dt.doanhThu += soLuongVeMoi * 60000; // Giá vé 60.000đ theo mẫu
+            timThay = true;
+            break;
+        }
+    }
+
+    // Nếu là phim mới, tạo bản ghi mới
+    if (!timThay) {
+        doanhThu dtMoi;
+        dtMoi.tenPhim = tenPhim;
+        dtMoi.tacGia = tacGia;
+        dtMoi.soVeBan = soLuongVeMoi;
+        dtMoi.doanhThu = soLuongVeMoi * 60000;
+        dsDT.push_back(dtMoi);
+    }
+
+    // 3. Ghi ngược lại toàn bộ danh sách đã cập nhật vào file
+    ofstream fileOut("doanhthu.txt");
+    if (fileOut.is_open()) {
+        for (const auto& dt : dsDT) {
+            fileOut << dt.tenPhim << "|" 
+                    << dt.tacGia << "|" 
+                    << dt.soVeBan << "|" 
+                    << dt.doanhThu << "\n";
+        }
+        fileOut.close();
+    } else {
+        cout << "Loi: Khong the mo file doanhthu.txt de cap nhat!\n";
     }
 }
 
@@ -337,6 +400,7 @@ void datVe(ListVe &dsVe) {
         capNhatSoDoGhe("ghe.txt", phong, ghe);
         themVe(dsVe, ve);
         ghiDanhSachVe("ticket.txt", dsVe);
+        capNhatDoanhThuFile(phim.tenPhim, phim.tacGia, ve.soLuongGhe);
         cout << "\nDat ve thanh cong!\n";
     } else {
         cout << "\nDa huy dat ve.\n";
@@ -347,7 +411,84 @@ void hienThiMenu() {
     cout << "\n===== QUAN LY DAT VE =====\n";
     cout << "1. Dat ve\n";
     cout << "2. Huy ve\n";
+    cout << "3. Tra cuu ve\n";
     cout << "0. Thoat\n";
+}
+
+void giamDoanhThuKhiHuy(string maPhim, int soLuongVeHuy) {
+    // 1. Tìm tên phim từ maPhim trong file test.txt
+    string tenPhimCanTim = "";
+    ifstream filePhim("test.txt");
+    string line;
+    
+    if (filePhim.is_open()) {
+        while (getline(filePhim, line)) {
+            if (line.empty()) continue;
+            stringstream ss(line);
+            string mp, tenPhim, tacGia;
+            
+            // Giả sử test.txt phân tách bằng dấu '|'
+            // Định dạng giả định: MaPhim|TenPhim|TacGia|ThoiLuong|ChuDe
+            getline(ss, mp, '|');
+            getline(ss, tenPhim, '|');
+            
+            if (mp == maPhim) {
+                tenPhimCanTim = tenPhim;
+                break;
+            }
+        }
+        filePhim.close();
+    }
+
+    if (tenPhimCanTim.empty()) return; // Không tìm thấy phim thì bỏ qua
+
+    // 2. Đọc file doanhthu.txt và giảm trừ dữ liệu
+    vector<doanhThu> dsDT;
+    ifstream fileDT("doanhthu.txt");
+    
+    if (fileDT.is_open()) {
+        while (getline(fileDT, line)) {
+            if (line.empty()) continue;
+            stringstream ss(line);
+            doanhThu dt;
+            string soVeStr, doanhThuStr;
+
+            getline(ss, dt.tenPhim, '|');
+            getline(ss, dt.tacGia, '|');
+            getline(ss, soVeStr, '|');
+            getline(ss, doanhThuStr, '|');
+
+            if (!soVeStr.empty()) dt.soVeBan = stoi(soVeStr);
+            if (!doanhThuStr.empty()) dt.doanhThu = stoi(doanhThuStr);
+
+            dsDT.push_back(dt);
+        }
+        fileDT.close();
+    }
+
+    // 3. Cập nhật giảm số vé và doanh thu
+    for (auto& dt : dsDT) {
+        if (dt.tenPhim == tenPhimCanTim) {
+            dt.soVeBan -= soLuongVeHuy;
+            dt.doanhThu -= soLuongVeHuy * 60000; // Giá vé 60.000đ
+
+            if (dt.soVeBan < 0) dt.soVeBan = 0;
+            if (dt.doanhThu < 0) dt.doanhThu = 0;
+            break;
+        }
+    }
+
+    // 4. Ghi đè lại file doanhthu.txt
+    ofstream fileOut("doanhthu.txt");
+    if (fileOut.is_open()) {
+        for (const auto& dt : dsDT) {
+            fileOut << dt.tenPhim << "|" 
+                    << dt.tacGia << "|" 
+                    << dt.soVeBan << "|" 
+                    << dt.doanhThu << "\n";
+        }
+        fileOut.close();
+    }
 }
 
 void huyVe(ListVe &dsVe) {
@@ -397,10 +538,78 @@ void huyVe(ListVe &dsVe) {
         ghe[row-'A'][col] = false;
     }
     capNhatSoDoGhe("ghe.txt", phongStr, ghe);
+    giamDoanhThuKhiHuy(veHuy->maPhim, veHuy->soLuongGhe);
+
     // Xóa vé khỏi danh sách
     xoaVe(dsVe, maVe);
     ghiDanhSachVe("ticket.txt", dsVe);
     cout << "Da huy ve va cap nhat ghe!\n";
+}
+
+void traCuuVe(ListVe &dsVe) {
+    docDanhSachVe("ticket.txt", dsVe); 
+
+    if (dsVe.head == nullptr) {
+        cout << "He thong hien tai chua co ve nao duoc dat (hoac file ticket.txt trong)!\n";
+        return;
+    }
+
+    string maVe;
+    NodeVe* cur = nullptr;
+
+    // Vòng lặp bắt nhập lại nếu sai hoặc không tồn tại mã vé
+    while (true) {
+        cout << "Nhap ma ve can tra cuu: ";
+        getline(cin, maVe);
+
+        cur = dsVe.head;
+        while (cur) {
+            if (cur->ve.maVe == maVe) {
+                break; 
+            }
+            cur = cur->next;
+        }
+
+        if (cur != nullptr) {
+            break; // Tìm thấy mã vé, thoát vòng lặp nhập
+        } else {
+            cout << "Ma ve khong ton tai hoac nhap sai! Vui long nhap lai.\n\n";
+        }
+    }
+
+    Ve veTimDuoc = cur->ve;
+    
+    string tenPhim = "Khong ro";
+    string tacGia = "Khong ro";
+    
+    vector<Phim> dsPhim = docDanhSachPhim("test.txt"); 
+
+    // Duyệt qua vector danh sách phim để đối chiếu maPhim
+    for (auto& p : dsPhim) {
+        if (p.maPhim == veTimDuoc.maPhim) {
+            tenPhim = p.tenPhim;
+            tacGia = p.tacGia;
+            break;
+        }
+    }
+
+    // Chuẩn hóa định dạng hiển thị mã phòng thành 3 chữ số (vd: từ số 3 -> "003")
+    stringstream ssPhong;
+    ssPhong << setfill('0') << setw(3) << veTimDuoc.maPhong;
+
+    // 3. In thông tin vé 
+    cout << "\n===== THONG TIN VE =====\n";
+    cout << "Ma ve: " << veTimDuoc.maVe << endl;
+    cout << "Ma khach hang: " << veTimDuoc.maKH << endl;
+    cout << "Ten phim: " << tenPhim << endl;
+    cout << "Tac gia: " << tacGia << endl;
+    cout << "Phong: " << ssPhong.str() << endl;
+    cout << "Khung gio chieu: " << veTimDuoc.khungGio << endl;
+    cout << "Vi tri ghe da dat: ";
+    for (int i = 0; i < veTimDuoc.soLuongGhe; ++i) {
+        cout << veTimDuoc.ghe[i] << (i == veTimDuoc.soLuongGhe - 1 ? "" : ", ");
+    }
+    cout << "\n========================\n";
 }
 
 int main() {
@@ -418,6 +627,9 @@ int main() {
                 break;
             case 2:
                 huyVe(dsVe);
+                break;
+            case 3:
+                traCuuVe(dsVe);
                 break;
             case 0:
                 cout << "Thoat chuong trinh.\n";
