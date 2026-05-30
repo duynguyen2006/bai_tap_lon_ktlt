@@ -23,7 +23,7 @@ struct phongChieu {
 
 // SUẤT CHIẾU
 struct suatChieu {
-    string maSuat;
+    string maSuatChieu;
     string maPhim;
     int maPhong;
     string khungGio;
@@ -39,6 +39,7 @@ struct Ve {
     string khungGio;
     string ghe[50];   // Đặt được nhiều ghế
     int soLuongGhe;
+    string maSuatChieu;
 };
 
 // Node cho danh sách móc nối vé
